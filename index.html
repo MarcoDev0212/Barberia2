@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia VIP - Corte Estilo e Tradição</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d4af37;
+            --secondary: #1a1a1a;
+            --light: #f8f8f8;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: var(--secondary);
+        }
+        
+        .gold-text {
+            color: var(--primary);
+        }
+        
+        .gold-bg {
+            background-color: var(--primary);
+        }
+        
+        .dark-bg {
+            background-color: var(--secondary);
+        }
+        
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width .3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8db24730-950c-4b27-bfc2-1361cfd93eaf.png') center/cover no-repeat;
+        }
+        
+        .service-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .gallery-item {
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+        
+        .mobile-menu.open {
+            max-height: 1000px;
+        }
+        
+        /* Estilos para o calendário de agendamento */
+        .booking-calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+        
+        .calendar-day {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .calendar-day:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .calendar-day.selected {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .time-slot {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .time-slot:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .time-slot.selected {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .booking-calendar {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <header class="dark-bg text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/36002928-0fc2-44b9-9577-f5585e7106aa.png" alt="Logo da Barbearia VIP - Navalha dourada estilizada com fundo preto" class="mr-2 h-12">
+                <h1 class="text-2xl font-bold">Barbearia <span class="gold-text">VIP</span></h1>
+            </div>
+            
+            <!-- Menu Desktop -->
+            <nav class="hidden md:block">
+                <ul class="flex space-x-6">
+                    <li><a href="#home" class="nav-link pxSticky Navbar-2 py-2 hover:gold-text transition">Início</a></li>
+                    <li><a href="#services" class="nav-link px-2 py-2 hover:gold-text transition">Serviços</a></li>
+                    <li><a href="#gallery" class="nav-link px-2 py-2 hover:gold-text transition">Galeria</a></li>
+                    <li><a href="#about" class="nav-link px-2 py-2 hover:gold-text transition">Sobre</a></li>
+                    <li><a href="#contact" class="nav-link px-2 py-2 hover:gold-text transition">Contato</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Botão Agendamento Desktop -->
+            <a href="#booking" class="hidden md:block gold-bg text-black font-bold py-2 px-6 rounded hover:bg-yellow-600 transition">AGENDAR</a>
+            
+            <!-- Botão Mobile Menu -->
+            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="mobile-menu dark-bg md:hidden">
+            <div class="container mx-auto px-4 pb-4">
+                <ul class="space-y-2 py-2">
+                    <li><a href="#home" class="block px-2 py-2 hover:gold-text transition border-b border-gray-700">Início</a></li>
+                    <li><a href="#services" class="block px-2 py-2 hover:gold-text transition border-b border-gray-700">Serviços</a></li>
+                    <li><a href="#gallery" class="block px-2 py-2 hover:gold-text transition border-b border-gray-700">Galeria</a></li>
+                    <li><a href="#about" class="block px-2 py-2 hover:gold-text transition border-b border-gray-700">Sobre</a></li>
+                    <li><a href="#contact" class="block px-2 py-2 hover:gold-text transition">Contato</a></li>
+                    <li class="pt-2">
+                        <a href="#booking" class="inline-block gold-bg text-black font-bold py-2 px-6 rounded hover:bg-yellow-600 transition w-full text-center">AGENDAR</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section id="home" class="hero text-white flex items-center min-h-[80vh]">
+        <div class="container mx-auto px-4 py-20 text-center">
+            <h2 class="text-4xl md:text-6xl font-bold mb-6">ESTILO <span class="gold-text">É POSTURA</span></h2>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Na Barbearia VIP, transformamos seu visual em uma experiência premium de cuidado e sofisticação.</p>
+            <div class="flex justify-center space-x-4">
+                <a href="#booking" class="gold-bg text-black font-bold py-3 px-8 rounded hover:bg-yellow-600 transition text-lg">
+                    AGENDAR HORÁRIO
+                </a>
+                <a href="#services" class="border-2 border-white text-white font-bold py-3 px-8 rounded hover:bg-white hover:text-black transition text-lg">
+                    NOSSOS SERVIÇOS
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Serviços -->
+    <section id="services" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">NOSSOS <span class="gold-text">SERVIÇOS</span></h2>
+                <div class="w-24 h-1 bg-gray-300 mx-auto mb-4"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Oferecemos serviços de alta qualidade com profissionais especializados e produtos premium.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Serviço 1 -->
+                <div class="service-card bg-white p-6 rounded-lg shadow-md border-t-4 border-transparent hover:border-primary transition">
+                    <div class="text-5xl gold-text mb-4">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Corte de Cabelo</h3>
+                    <p class="text-gray-600 mb-4">Técnicas modernas e clássicas para criar o estilo perfeito para seu rosto e personalidade.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-lg font-bold gold-text">R$ 50,00</span>
+                        <span class="text-sm bg-gray-100 px-3 py-1 rounded">45 min</span>
+                    </div>
+                </div>
+                
+                <!-- Serviço 2 -->
+                <div class="service-card bg-white p-6 rounded-lg shadow-md border-t-4 border-transparent hover:border-primary transition">
+                    <div class="text-5xl gold-text mb-4">
+                        <i class="fas fa-male"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Barba Completa</h3>
+                    <p class="text-gray-600 mb-4">Tratamento completo para barba incluindo modelagem, toalha quente e finalização com produtos premium.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-lg font-bold gold-text">R$ 40,00</span>
+                        <span class="text-sm bg-gray-100 px-3 py-1 rounded">30 min</span>
+                    </div>
+                </div>
+                
+                <!-- Serviço 3 -->
+                <div class="service-card bg-white p-6 rounded-lg shadow-md border-t-4 border-transparent hover:border-primary transition">
+                    <div class="text-5xl gold-text mb-4">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Pacote VIP</h3>
+                    <p class="text-gray-600 mb-4">Experiência completa com corte, barba, massagem facial e tratamento capilar.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-lg font-bold gold-text">R$ 120,00</span>
+                        <span class="text-sm bg-gray-100 px-3 py-1 rounded">90 min</span>
+                    </div>
+                </div>
+                
+                <!-- Serviço 4 -->
+                <div class="service-card bg-white p-6 rounded-lg shadow-md border-t-4 border-transparent hover:border-primary transition">
+                    <div class="text-5xl gold-text mb-4">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Coloração</h3>
+                    <p class="text-gray-600 mb-4">Técnicas profissionais de coloração para cabelo e barba com produtos de alta qualidade.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-lg font-bold gold-text">R$ 80,00</span>
+                        <span class="text-sm bg-gray-100 px-3 py-1 rounded">60 min</span>
+                    </div>
+                </div>
+                
+                <!-- Serviço 5 -->
+                <div class="service-card bg-white p-6 rounded-lg shadow-md border-t-4 border-transparent hover:border-primary transition">
+                    <div class="text-5xl gold-text mb-4">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Corte Infantil</h3>
+                    <p class="text-gray-600 mb-4">Ambiente especial para crianças com profissionais pacientes e divertidos.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-lg font-bold gold-text">R$ 35,00</span>
+                        <span class="text-sm bg-gray-100 px-3 py-1 rounded">30 min</span>
+                    </div>
+                </div>
+                
+                <!-- Serviço 6 -->
+                <div class="service-card bg-white p-6 rounded-lg shadow-md border-t-4 border-transparent hover:border-primary transition">
+                    <div class="text-5xl gold-text mb-4">
+                        <i class="fas fa-euro-sign"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Assinatura Mensal</h3>
+                    <p class="text-gray-600 mb-4">Cortes ilimitados por um preço fixo mensal com benefícios exclusivos.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-lg font-bold gold-text">R$ 150,00/mês</span>
+                        <span class="text-sm bg-gray-100 px-3 py-1 rounded">Economize 25%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Galeria -->
+    <section id="gallery" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">NOSSO <span class="gold-text">TRABALHO</span></h2>
+                <div class="w-24 h-1 bg-gray-300 mx-auto mb-4"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Confira alguns dos nossos trabalhos recentes e inspire-se para seu próximo visual.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Item 1 -->
+                <div class="gallery-item rounded-lg overflow-hidden relative group">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dc55e4d6-0362-45c4-b33d-6715a2b652b0.png" alt="Homem sorrindo após corte de cabelo moderno em tom degradê na barbearia" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                        <div class="text-center text-white p-4">
+                            <h3 class="text-xl font-bold">Corte Moderno</h3>
+                            <p>Degradê americano com acabamento perfeito</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 2 -->
+                <div class="gallery-item rounded-lg overflow-hidden relative group">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d6dbb7b9-366b-48a6-91a5-f797ae756de2.png" alt="Barba bem feita com detalhes geométricos e acabamento impecável" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                        <div class="text-center text-white p-4">
+                            <h3 class="text-xl font-bold">Barba Estilizada</h3>
+                            <p>Detalhes geométricos com navalha</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 3 -->
+                <div class="gallery-item rounded-lg overflow-hidden relative group">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/90006da2-603d-486b-b97a-2a6d4993dfff.png" alt="Criança feliz após corte de cabelo em cadeira especial com tema de carro" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                        <div class="text-center text-white p-4">
+                            <h3 class="text-xl font-bold">Corte Infantil</h3>
+                            <p>Espaço especial para crianças</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 4 -->
+                <div class="gallery-item rounded-lg overflow-hidden relative group">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7498e19a-4b0a-4a91-8e9c-da53e05d38cc.png" alt="Homem recebendo massagem facial relaxante com toalhas quentes" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                        <div class="text-center text-white p-4">
+                            <h3 class="text-xl font-bold">Tratamento Facial</h3>
+                            <p>Massagem relaxante com toalhas quentes</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 5 -->
+                <div class="gallery-item rounded-lg overflow-hidden relative group">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c2b38516-9650-4b85-8f22-61deb56574d3.png" alt="Interior da barbearia VIP com cadeiras vintage e iluminação aconchegante" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                        <div class="text-center text-white p-4">
+                            <h3 class="text-xl font-bold">Nosso Espaço</h3>
+                            <p>Ambiente premium e acolhedor</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 6 -->
+                <div class="gallery-item rounded-lg overflow-hidden relative group">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ac9c5624-983f-4fc5-8884-92b5e550ed71.png" alt="Produtos de barbearia premium alinhados em prateleira de madeira" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                        <div class="text-center text-white p-4">
+                            <h3 class="text-xl font-bold">Produtos Premium</h3>
+                            <p>Seleção das melhores marcas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <a href="#gallery" class="gold-bg text-black font-bold py-3 px-8 rounded hover:bg-yellow-600 transition inline-block">
+                    VER MAIS TRABALHOS
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-8 lg:mb-0 lg:pr-12">
+                    "
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d022d9c7-af8f-4c4c-9228-40e21e21f880.png" alt="Equipe da Barbearia VIP - Barbeiros profissionais posando em frente ao estabelecimento" class="rounded-lg shadow-xl w-full">
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">SOBRE <span class="gold-text">NÓS</span></h2>
+                    <div class="w-24 h-1 bg-gray-300 mb-6"></div>
+                    <p class="text-gray-600 mb-6">Fundada em 2010, a Barbearia VIP nasceu da paixão por transformar cortes de cabelo e barba em verdadeiras experiências de bem-estar e estilo masculino.</p>
+                    
+                    <div class="mb-6">
+                        <div class="flex items-start mb-4">
+                            <div class="gold-text text-2xl mr-4">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">10 Anos de Excelência</h3>
+                                <p class="text-gray-600">Reconhecidos como uma das melhores barbearias da cidade por 5 anos consecutivos.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start mb-4">
+                            <div class="gold-text text-2xl mr-4">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Profissionais Certificados</h3>
+                                <p class="text-gray-600">Nossa equipe possui treinamento internacional e certificação em técnicas modernas.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="gold-text text-2xl mr-4">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Atendimento Personalizado</h3>
+                                <p class="text-gray-600">Cada cliente recebe atenção individualizada para garantir total satisfação.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4 mt-8">
+                        <div class="text-center bg-gray-100 p-4 rounded-lg flex-1 min-w-[120px]">
+                            <div class="text-3xl font-bold gold-text mb-2">12+</div>
+                            <div class="text-gray-600">Anos no Mercado</div>
+                        </div>
+                        <div class="text-center bg-gray-100 p-4 rounded-lg flex-1 min-w-[120px]">
+                            <div class="text-3xl font-bold gold-text mb-2">5K+</div>
+                            <div class="text-gray-600">Clientes Satisfeitos</div>
+                        </div>
+                        <div class="text-center bg-gray-100 p-4 rounded-lg flex-1 min-w-[120px]">
+                            <div class="text-3xl font-bold gold-text mb-2">100%</div>
+                            <div class="text-gray-600">Produtos Premium</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Agendamento -->
+    <section id="booking" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">AGENDE SEU <span class="gold-text">HORÁRIO</span></h2>
+                <div class="w-24 h-1 bg-gray-300 mx-auto mb-4"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Reserve seu horário de forma rápida e fácil. Selecione o serviço, data e horário desejados.</p>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-lg p-8 max-w-4xl mx-auto">
+                <form id="booking-form" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold mb-6 border-b pb-2">Dados Pessoais</h3>
+                        
+                        <div class="mb-4">
+                            <label for="name" class="block text-gray-700 mb-2">Nome Completo</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-500" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="phone" class="block text-gray-700 mb-2">Telefone</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-500" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-700 mb-2">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-500">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold mb-6 border-b pb-2">Serviço</h3>
+                        
+                        <div class="mb-6">
+                            <label for="service" class="block text-gray-700 mb-2">Selecione o Serviço</label>
+                            <select id="service" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-500" required>
+                                <option value="">-- Selecione --</option>
+                                <option value="corte">Corte de Cabelo - R$ 50,00</option>
+                                <option value="barba">Barba Completa - R$ 40,00</option>
+                                <option value="vip">Pacote VIP - R$ 120,00</option>
+                                <option value="coloracao">Coloração - R$ 80,00</option>
+                                <option value="infantil">Corte Infantil - R$ 35,00</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 mb-2">Selecione a Data</label>
+                            <div id="calendar" class="booking-calendar mb-4">
+                                <!-- JavaScript vai inserir os dias aqui -->
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 mb-2">Horários Disponíveis</label>
+                            <div id="time-slots" class="grid grid-cols-4 gap-2">
+                                <!-- JavaScript vai inserir os horários aqui -->
+                            </div>
+                        </div>
+                        
+                        <div class="text-right">
+                            <button type="submit" class="gold-bg text-black font-bold py-3 px-8 rounded hover:bg-yellow-600 transition">
+                                CONFIRMAR AGENDAMENTO
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Depoimentos -->
+    <section class="py-16 bg-gray-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">O QUE DIZEM <span class="gold-text">NOSSOS CLIENTES</span></h2>
+                <div class="w-24 h-1 bg-gray-500 mx-auto mb-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Depoimento 1 -->
+                <div class="bg-gray-700 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cd84109b-bdb5-4f10-9833-c492ff9ee8e7.png" alt="Cliente Rodrigo Fernandes sorrindo com corte de cabelo moderno" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Rodrigo Fernandes</h4>
+                            <div class="flex gold-text">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">"Melhor barbearia que já frequentei! O atendimento é impecável e o resultado sempre supera minhas expectativas. Vale cada centavo!"</p>
+                </div>
+                
+                <!-- Depoimento 2 -->
+                <div class="bg-gray-700 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a3560f78-c627-4926-ae89-1d564cdb88f1.png" alt="Cliente Lucas Miranda mostrando barba bem feita" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Lucas Miranda</h4>
+                            <div class="flex gold-text">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">"Sou cliente há 5 anos e nunca pensei em mudar. O cuidado com os detalhes e a qualidade dos produtos faz toda a diferença. Recomendo!"</p>
+                </div>
+                
+                <!-- Depoimento 3 -->
+                <div class="bg-gray-700 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fa745681-19e9-4768-a403-e5ddb14693c9.png" alt="Cliente João Pedro com seu filho após corte de cabelo" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">João Pedro</h4>
+                            <div class="flex gold-text">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">"Levo meu filho desde pequeno e ele adora! O espaço infantil é incrível e os barbeiros têm muita paciência com crianças. Excelente!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Contato -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row">
+                <div class="lg:w-1/2 mb-8 lg:mb-0 lg:pr-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">ENTRE EM <span class="gold-text">CONTATO</span></h2>
+                    <div class="w-24 h-1 bg-gray-300 mb-6"></div>
+                    <p class="text-gray-600 mb-8">Estamos sempre disponíveis para tirar dúvidas, agendar horários ou receber sugestões. Venha nos visitar!</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="gold-text text-2xl mr-4">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Endereço</h3>
+                                <p class="text-gray-600">Rua das Barbearias, 123<br>Centro - Cidade/Estado</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="gold-text text-2xl mr-4">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Telefone</h3>
+                                <p class="text-gray-600">(11) 9999-9999<br>(11) 8888-8888</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="gold-text text-2xl mr-4">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Email</h3>
+                                <p class="text-gray-600">contato@barbeariavip.com.br<br>agendamento@barbeariavip.com.br</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="gold-text text-2xl mr-4">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Horário de Funcionamento</h3>
+                                <p class="text-gray-600">
+                                    Segunda a Sexta: 09h - 19h<br>
+                                    Sábado: 08h - 17h<br>
+                                    Domingo: Fechado
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex space-x-4">
+                        <a href="#" class="gold-bg text-black w-10 h-10 rounded-full flex items-center justify-center hover:bg-yellow-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="gold-bg text-black w-10 h-10 rounded-full flex items-center justify-center hover:bg-yellow-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="gold-bg text-black w-10 h-10 rounded-full flex items-center justify-center hover:bg-yellow-600 transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <div class="bg-gray-100 p-6 rounded-lg h-full">
+                        <h3 class="text-xl font-bold mb-6">Envie uma Mensagem</h3>
+                        <form id="contact-form">
+                            <div class="mb-4">
+                                <input type="text" placeholder="Seu Nome" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-500" required>
+                            </div>
+                            <div class="mb-4">
+                                <input type="email" placeholder="Seu Email" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-500" required>
+                            </div>
+                            <div class="mb-4">
+                                <input type="tel" placeholder="Seu Telefone" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-500">
+                            </div>
+                            <div class="mb-4">
+                                <textarea placeholder="Sua Mensagem" rows="5" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-500" required></textarea>
+                            </div>
+                            <button type="submit" class="gold-bg text-black font-bold py-3 px-8 rounded hover:bg-yellow-600 transition w-full">
+                                ENVIAR MENSAGEM
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="dark-bg text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5ab2f9ef-6713-4148-baf0-a2b4f29ce0c5.png" alt="Logo pequeno da Barbearia VIP em fundo preto" class="mr-2 h-8">
+                        <h3 class="text-xl font-bold">Barbearia <span class="gold-text">VIP</span></h3>
+                    </div>
+                    <p class="text-gray-400 text-sm mt-2">Estilo e Tradição desde 2010</p>
+                </div>
+                
+                <div class="text-center mb-4 md:mb-0">
+                    <p>&copy; 2023 Barbearia VIP. Todos os direitos reservados.</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:gold-text transition">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:gold-text transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:gold-text transition">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Voltar ao Topo -->
+    <a href="#home" id="back-to-top" class="fixed bottom-4 right-4 gold-bg text-black w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-yellow-600 transition opacity-0 invisible">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Menu Mobile
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+        });
+        
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+            });
+        });
+        
+        // Scroll suave para links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Botão Voltar ao Topo
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        // Calendário de Agendamento
+        function generateCalendar() {
+            const calendar = document.getElementById('calendar');
+            calendar.innerHTML = '';
+            
+            // Data atual
+            const today = new Date();
+            const currentDay = today.getDate();
+            const currentMonth = today.getMonth();
+            const currentYear = today.getFullYear();
+            
+            // Dias da semana
+            const daysOfWeek = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+            
+            // Adicionar cabeçalho dos dias da semana
+            daysOfWeek.forEach(day => {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'text-center font-bold text-sm';
+                dayElement.textContent = day;
+                calendar.appendChild(dayElement);
+            });
+            
+            // Gerar dias do mês atual (apenas os próximos 30 dias)
+            for (let i = 0; i < 35; i++) {
+                const date = new Date(currentYear, currentMonth, currentDay + i);
+                
+                // Verificar se a data é no mesmo mês (para não mostrar dias do próximo mês)
+                if (date.getMonth() !== currentMonth && i > 0) break;
+                
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day text-center py-2 rounded-full';
+                dayElement.textContent = date.getDate();
+                
+                // Marcador de hoje
+                if (i === 0) {
+                    dayElement.classList.add('bg-gray-200');
+                }
+                
+                // Desabilitar dias passados
+                if (i < 0) {
+                    dayElement.classList.add('text-gray-400');
+                    dayElement.classList.remove('calendar-day');
+                }
+                
+                // Adicionar evento de clique
+                dayElement.addEventListener('click', function() {
+                    // Remover seleção de outro dia
+                    document.querySelectorAll('.calendar-day').forEach(el => {
+                        el.classList.remove('selected');
+                    });
+                    
+                    // Selecionar este dia
+                    this.classList.add('selected');
+                    
+                    // Gerar horários disponíveis
+                    generateTimeSlots();
+                });
+                
+                calendar.appendChild(dayElement);
+            }
+        }
+        
+        // Gerar horários disponíveis
+        function generateTimeSlots() {
+            const timeSlots = document.getElementById('time-slots');
+            timeSlots.innerHTML = '';
+            
+            // Horários de funcionamento
+            const openingHour = 9;
+            const closingHour = 19;
+            const lunchStart = 12;
+            const lunchEnd = 13;
+            
+            // Intervalo de 30 minutos
+            for (let hour = openingHour; hour < closingHour; hour++) {
+                for (let minute = 0; minute < 60; minute += 30) {
+                    // Pular horário de almoço
+                    if (hour === lunchStart && minute >= 0) continue;
+                    if (hour === lunchEnd - 1 && minute >= 30) continue;
+                    
+                    const timeString = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+                    
+                    const timeElement = document.createElement('div');
+                    timeElement.className = 'time-slot text-center py-1 border rounded text-sm';
+                    timeElement.textContent = timeString;
+                    
+                    // Adicionar evento de clique
+                    timeElement.addEventListener('click', function() {
+                        // Remover seleção de outro horário
+                        document.querySelectorAll('.time-slot').forEach(el => {
+                            el.classList.remove('selected');
+                        });
+                        
+                        // Selecionar este horário
+                        this.classList.add('selected');
+                    });
+                    
+                    timeSlots.appendChild(timeElement);
+                }
+            }
+        }
+        
+        // Formulário de Agendamento
+        const bookingForm = document.getElementById('booking-form');
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validar campos
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const selectedDay = document.querySelector('.calendar-day.selected');
+            const selectedTime = document.querySelector('.time-slot.selected');
+            
+            if (!name || !phone || !service || !selectedDay || !selectedTime) {
+                alert('Por favor, preencha todos os campos e selecione data e horário.');
+                return;
+            }
+            
+            // Simular envio do formulário
+            alert(`Agendamento confirmado!\n\nNome: ${name}\nServiço: ${document.getElementById('service').options[document.getElementById('service').selectedIndex].text}\nData: ${selectedDay.textContent}/${new Date().getMonth() + 1}/${new Date().getFullYear()}\nHorário: ${selectedTime.textContent}\n\nEntraremos em contato para confirmar.`);
+            
+            // Limpar formulário
+            bookingForm.reset();
+            document.querySelectorAll('.calendar-day.selected, .time-slot.selected').forEach(el => {
+                el.classList.remove('selected');
+            });
+        });
+        
+        // Formulário de Contato
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simular envio do formulário
+            alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');
+            
+            // Limpar formulário
+            contactForm.reset();
+        });
+        
+        // Inicializar calendário quando a página carregar
+        window.addEventListener('load', generateCalendar);
+    </script>
+</body>
+</html>
